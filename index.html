@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html lang="en-us">
   <head>
+<!-- UNET-WSS-SHIM -->
+<script>
+(function () {
+  var Native = window.WebSocket;
+  if (!Native || Native.__uchWssShim) { return; }
+  var LOCAL = /^ws:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/;
+  function Shim(url, protocols) {
+    if (typeof url === 'string' && /^ws:\/\//.test(url) && !LOCAL.test(url)) {
+      url = 'wss://' + url.substring(5);
+    }
+    return protocols === undefined ? new Native(url) : new Native(url, protocols);
+  }
+  Shim.prototype = Native.prototype;
+  Shim.CONNECTING = 0; Shim.OPEN = 1; Shim.CLOSING = 2; Shim.CLOSED = 3;
+  Shim.__uchWssShim = true;
+  window.WebSocket = Shim;
+})();
+</script>
+
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity WebGL Player | Ultimate Chicken Horse</title>
